@@ -1,0 +1,21 @@
+name: Mi primer pipeline
+
+on: [push, pull_request]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Iniciar proceso
+        run: echo "Iniciando pipeline"
+
+      - name: Verificar operación
+        run: python3 -c "assert 2 + 2 == 4"
+
+      - name: Reportar resultado
+        if: always()
+        run: echo "Resultado - ${{ job.status }}"
